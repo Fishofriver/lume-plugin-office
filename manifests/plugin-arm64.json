@@ -1,0 +1,15 @@
+{
+  "id": "lume.office.libreoffice",
+  "name": "LibreOffice / 办公文件能力",
+  "version": "1.0.0",
+  "abi": "arm64",
+  "type": "office",
+  "description": "LibreOffice headless 办公文档能力（Writer/Calc/Impress）",
+  "entry": "rootfs",
+  "dependencies": [
+    "lume.runtime.linux>=1.0.1"
+  ],
+  "permissions": [
+    "runtime.execute"
+  ]
+}
