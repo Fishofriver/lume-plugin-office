@@ -1,21 +1,36 @@
 # Lume LibreOffice 办公文件插件
 
-插件 ID：`lume.office.libreoffice` · 版本：`1.0.0` · 支持架构：`arm64`、`x86_64`
-依赖：`lume.runtime.linux>=1.0.1`
+插件 ID：`lume.office.libreoffice` · 版本：`1.1.0` · 支持架构：`arm64`、`x86_64`
+依赖：`lume.runtime.linux>=1.0.1` · 最低应用版本：`1.1.0`
 
 使用 LibreOffice headless（Writer / Calc / Impress）进行 Office 文档读取与格式转换，
-以及复杂排版 PDF/Office 文档导出。插件只包含 LibreOffice 及所需脚本、字体、配置的
+以及复杂排版 PDF/Office 文档导出；并通过受控的 Python UNO 脚本完成富文档合成。插件只包含 LibreOffice 及所需脚本、字体、配置的
 overlay，不重复内置 Ubuntu Base；安装时由应用把虚拟运行环境 Base 合并到插件 rootfs。
 
 ## 发布物
 
-Release `v1.0.0` 提供以下安装包：
+Release `v1.1.0` 提供以下安装包：
 
-- `lume.office.libreoffice-1.0.0-arm64.zip`（约 231 MB）
-- `lume.office.libreoffice-1.0.0-x86_64.zip`（约 234 MB）
+- `lume.office.libreoffice-1.1.0-arm64.zip`（约 241 MB）
+- `lume.office.libreoffice-1.1.0-x86_64.zip`（约 244 MB）
 
-安装后占用约 600–640 MB。转换入口为受控的 `soffice --headless --convert-to`，不向
-对话暴露终端。
+安装后占用约 630–720 MB。浏览器活动仅通过受控脚本调用 `soffice --headless`；
+插件不向对话暴露终端或任意命令。
+
+## 1.1.0 富文档能力
+
+在原有 Office 读取与 `soffice --headless --convert-to` 格式转换基础上新增：
+
+- 富文本：字体/字号/文字颜色/背景高亮、粗体、斜体、下划线、删除线、上下标
+- 段落排版：对齐、缩进、行距、标题分级、有序/无序列表、分页
+- 内容块：表格、图片、LaTeX 风格公式（LibreOffice Math 嵌入对象）、目录
+- 页面设置：纸张大小与方向、页边距、页眉页脚、页码与总页数
+- 表格计算：MIME 类型、数值/文本/布尔/空值、公式、列宽、样式
+
+实现方式：插件 rootfs 内包含 `python3`、`python3-uno` 与受控脚本
+`/usr/share/lume/office/compose.py`；应用通过 `composeWithOffice` 传入受限 JSON
+规格，由插件启动无界面 LibreOffice 生成 DOCX/PDF/XLSX。旧版应用（< 1.1.0）不会
+自动升级到此版本。
 
 ## 兼容性说明
 

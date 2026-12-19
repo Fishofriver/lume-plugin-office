@@ -1,11 +1,16 @@
 {
   "id": "lume.office.libreoffice",
   "name": "LibreOffice / 办公文件能力",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "abi": "arm64",
   "type": "office",
-  "description": "LibreOffice headless 办公文档能力（Writer/Calc/Impress）",
+  "description": "LibreOffice headless 办公文档能力（Writer/Calc/Impress）与 UNO 富文档合成",
   "entry": "rootfs",
+  "minAppVersion": "1.1.0",
+  "installedSize": 720000000,
+  "changelog": [
+    "新增 LibreOffice UNO 富文档合成能力：公式、彩色文字/高亮、粗斜体/下划线/上下标、表格、图片、页眉页脚页码、目录与分页。"
+  ],
   "dependencies": [
     "lume.runtime.linux>=1.0.1"
   ],
